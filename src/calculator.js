@@ -1,7 +1,26 @@
 #!/usr/bin/env node
 'use strict';
 
-// Supported operations: addition (+), subtraction (-), multiplication (* or ×), and division (/ or ÷).
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Modulo by zero is not allowed.');
+  }
+  return a % b;
+}
+
+function power(base, exponent) {
+  return base ** exponent;
+}
+
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Square root of a negative number is not allowed.');
+  }
+  return Math.sqrt(n);
+}
+
+// Supported operations: addition (+), subtraction (-), multiplication (* or ×),
+// division (/ or ÷), modulo (%), and exponentiation (^ or **).
 function calculate(left, operator, right) {
   switch (operator) {
     case '+':
@@ -17,14 +36,28 @@ function calculate(left, operator, right) {
         throw new Error('Division by zero is not allowed.');
       }
       return left / right;
+    case '%':
+      return modulo(left, right);
+    case '^':
+    case '**':
+      return power(left, right);
     default:
       throw new Error(`Unsupported operation: ${operator}`);
   }
 }
 
 function main(args) {
+  if (args.length === 2 && args[0] === 'sqrt') {
+    const number = Number(args[1]);
+    if (!Number.isFinite(number)) {
+      throw new Error('The operand must be a valid finite number.');
+    }
+    console.log(squareRoot(number));
+    return;
+  }
+
   if (args.length !== 3) {
-    throw new Error("Usage: node src/calculator.js <number> <+|-|'*'|×|/|÷> <number>");
+    throw new Error("Usage: node src/calculator.js <number> <+|-|'*'|×|/|÷|%|^|'**'> <number> | sqrt <number>");
   }
 
   const [leftInput, operator, rightInput] = args;
@@ -47,4 +80,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { calculate };
+module.exports = { calculate, modulo, power, squareRoot };
